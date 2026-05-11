@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HelpRadar Pro — Find Services Near You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!--
+╔══════════════════════════════════════════════════════════╗
+║              HELPR ADAR PRO  —  SCREEN MAP               ║
+║                                                          ║
+║  Screen 1 · welcomeScreen   → Landing / Home            ║
+║  Screen 2 · userAuthScreen  → User Login / Signup        ║
+║  Screen 3 · ownerAuthScreen → Owner Login / Signup       ║
+║  Screen 4 · mainDashboard   → 9 Category Cards          ║
+║  Screen 5 · hospitalDash    → Hospital Dashboard        ║
+║  Screen 6 · policeDash      → Police Dashboard          ║
+║  Screen 7 · restaurantDash  → Restaurant Dashboard      ║
+║  Screen 8 · groceryDash     → Grocery Dashboard         ║
+║  Screen 9 · fuelDash        → Fuel Station Dashboard    ║
+║  Screen 10· atmDash         → Bank/ATM Dashboard        ║
+║  Screen 11· shopDash        → Online Shopping Dashboard ║
+║  Screen 12· pharmacyDash    → Pharmacy Dashboard        ║
+║  Screen 13· fireDash        → Fire Brigade Dashboard    ║
+║  Screen 14· ownerDashboard  → Owner Portal              ║
+║  Modal     · listModal      → View All Registered       ║
+╚══════════════════════════════════════════════════════════╝
+-->
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 1 · WELCOME / LANDING      ║
+     ╚══════════════════════════════════════╝ -->
+<div id="welcomeScreen" class="screen active">
+  <nav class="welcome-nav">
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div class="nav-links">
+      <button class="nav-link">How it works</button>
+      <button class="nav-link">Services</button>
+      <button class="nav-link">For Owners</button>
+    </div>
+  </nav>
+  <div class="welcome-body">
+    <div class="welcome-left">
+      <div class="welcome-tagline">Find · Connect · Get Help</div>
+      <h1 class="welcome-headline">Select Your<br>Dashboard: <span>A Targeted</span></h1>
+      <p class="welcome-subtitle">Experience</p>
+      <p class="welcome-desc">Connect with hospitals, restaurants, police, pharmacies and more. Owners register services, users discover them instantly.</p>
+      <div class="welcome-btns">
+        <button class="btn-cta-user" onclick="showScreen('userAuthScreen')">👤 USER</button>
+        <button class="btn-cta-owner" onclick="showScreen('ownerAuthScreen')">🏢 OWNER</button>
+      </div>
+      <div class="welcome-features">
+        <div class="feat-item"><div class="fi">🔍</div> Discover Services</div>
+        <div class="feat-item"><div class="fi">💬</div> Connect Owners</div>
+        <div class="feat-item"><div class="fi">📍</div> Track Nearby</div>
+        <div class="feat-item"><div class="fi">🛟</div> 24/7 Support</div>
+      </div>
+    </div>
+    <div class="welcome-right">
+      <div class="mock-phone">
+        <div class="mock-inner">
+          <div class="mock-map">🗺️ 📍 🏥 🚔</div>
+          <div class="mock-row"><div class="mock-dot"></div>City Hospital · 2.5km · Open</div>
+          <div class="mock-row"><div class="mock-dot"></div>Live Service Request ✓</div>
+        </div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-c"><div class="stat-n">9+</div><div class="stat-l">Categories</div></div>
+        <div class="stat-c"><div class="stat-n">24/7</div><div class="stat-l">Available</div></div>
+        <div class="stat-c"><div class="stat-n">📍</div><div class="stat-l">GPS</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="welcome-footer">
+    <div class="footer-feats">
+      <div class="footer-feat">🔍 Discover Services</div>
+      <div class="footer-feat">💬 Connect Owners</div>
+      <div class="footer-feat">📅 Track History</div>
+      <div class="footer-feat">🛟 Support</div>
+    </div>
+    <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 2 · USER AUTH              ║
+     ╚══════════════════════════════════════╝ -->
+<div id="userAuthScreen" class="screen auth-screen">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="logo-mark" style="color:#fff"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+      </div>
+      <div class="auth-headline">Find essential services near you, instantly.</div>
+      <p class="auth-sub">Sign in to access your personal dashboard and discover nearby hospitals, restaurants, police stations and more.</p>
+      <div class="auth-perks">
+        <div class="perk"><div class="perk-icon">🗺️</div><div><strong>Live Location Services</strong><span>Find nearest services in real time</span></div></div>
+        <div class="perk"><div class="perk-icon">🔔</div><div><strong>Smart Alerts</strong><span>Get notified of new services nearby</span></div></div>
+        <div class="perk"><div class="perk-icon">📞</div><div><strong>Direct Connect</strong><span>Call or get directions instantly</span></div></div>
+        <div class="perk"><div class="perk-icon">🛡️</div><div><strong>Verified Services</strong><span>All owners are authenticated</span></div></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-box">
+        <button class="auth-back-btn" onclick="showScreen('welcomeScreen')">← Back to Home</button>
+        <!-- Login View -->
+        <div id="uLoginView">
+          <div style="background:#eff6ff;color:var(--blue);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:18px">👤 USER LOGIN</div>
+          <div class="auth-title">Welcome back!</div>
+          <p class="auth-subtitle">Sign in to your HelpRadar account</p>
+          <button class="btn-google" onclick="handleUserLogin()"><span class="g-icon">G</span> Continue with Google</button>
+          <div class="auth-divider">or sign in with email</div>
+          <div class="field"><label>Email Address</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Enter your password"/></div>
+          <button class="btn-submit-auth btn-blue-grad" onclick="handleUserLogin()">Sign In →</button>
+          <p class="auth-switch">Don't have an account? <button class="link-blue" onclick="toggleUView('signup')">Create one free</button></p>
+        </div>
+        <!-- Signup View -->
+        <div id="uSignupView" style="display:none">
+          <div style="background:#eff6ff;color:var(--blue);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:18px">👤 CREATE ACCOUNT</div>
+          <div class="auth-title">Join HelpRadar</div>
+          <p class="auth-subtitle">Create your free account in seconds</p>
+          <button class="btn-google" onclick="handleUserLogin()"><span class="g-icon">G</span> Sign up with Google</button>
+          <div class="auth-divider">or create with email</div>
+          <div class="field"><label>Full Name</label><input type="text" placeholder="Your full name"/></div>
+          <div class="field"><label>Email Address</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Create a strong password"/></div>
+          <button class="btn-submit-auth btn-blue-grad" onclick="handleUserLogin()">Create Account →</button>
+          <p class="auth-switch">Already have an account? <button class="link-blue" onclick="toggleUView('login')">Sign in</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 3 · OWNER AUTH             ║
+     ╚══════════════════════════════════════╝ -->
+<div id="ownerAuthScreen" class="screen auth-screen">
+  <div class="auth-layout">
+    <div class="auth-left" style="background:linear-gradient(160deg,#064e3b 0%,#065f46 60%,var(--teal) 100%)">
+      <div class="auth-brand">
+        <div class="logo-mark" style="color:#fff"><div class="logo-icon" style="background:linear-gradient(135deg,var(--teal),#0a7a54)">🎯</div>Help<span style="color:#6ee7b7">Radar</span></div>
+      </div>
+      <div class="auth-headline">Register your business. Reach thousands.</div>
+      <p class="auth-sub">List your hospital, restaurant, shop or any service on HelpRadar. Users nearby will find you instantly.</p>
+      <div class="auth-perks">
+        <div class="perk"><div class="perk-icon">📋</div><div><strong>Easy Registration</strong><span>Set up your profile in minutes</span></div></div>
+        <div class="perk"><div class="perk-icon">📊</div><div><strong>Owner Dashboard</strong><span>Manage all services in one place</span></div></div>
+        <div class="perk"><div class="perk-icon">🌍</div><div><strong>Local Visibility</strong><span>Show up when people search nearby</span></div></div>
+        <div class="perk"><div class="perk-icon">✅</div><div><strong>Verified Badge</strong><span>Build trust with verified listing</span></div></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-box">
+        <button class="auth-back-btn" onclick="showScreen('welcomeScreen')">← Back to Home</button>
+        <!-- Owner Login -->
+        <div id="oLoginView">
+          <div style="background:#f0fdf9;color:var(--teal);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:18px">🏢 OWNER LOGIN</div>
+          <div class="auth-title">Owner Portal</div>
+          <p class="auth-subtitle">Sign in to manage your registered services</p>
+          <button class="btn-google" onclick="handleOwnerLogin()"><span class="g-icon">G</span> Continue with Google</button>
+          <div class="auth-divider">or sign in with email</div>
+          <div class="field"><label>Business Email</label><input type="email" placeholder="owner@business.com"/></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Enter your password"/></div>
+          <button class="btn-submit-auth btn-teal-grad" onclick="handleOwnerLogin()">Sign In →</button>
+          <p class="auth-switch">New owner? <button class="link-teal" onclick="toggleOView('signup')">Register your business</button></p>
+        </div>
+        <!-- Owner Signup -->
+        <div id="oSignupView" style="display:none">
+          <div style="background:#f0fdf9;color:var(--teal);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:18px">🏢 REGISTER BUSINESS</div>
+          <div class="auth-title">Register as Owner</div>
+          <p class="auth-subtitle">Create your owner account to list your service</p>
+          <button class="btn-google" onclick="handleOwnerLogin()"><span class="g-icon">G</span> Sign up with Google</button>
+          <div class="auth-divider">or register with email</div>
+          <div class="field"><label>Your Name</label><input type="text" placeholder="Owner / Manager name"/></div>
+          <div class="field"><label>Business Email</label><input type="email" placeholder="owner@business.com"/></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Create a strong password"/></div>
+          <button class="btn-submit-auth btn-teal-grad" onclick="handleOwnerLogin()">Register & Continue →</button>
+          <p class="auth-switch">Already have an account? <button class="link-teal" onclick="toggleOView('login')">Sign in</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 4 · MAIN DASHBOARD (9 CARDS)║
+     ║  Clicking any card opens its own    ║
+     ║  dedicated dashboard screen         ║
+     ╚══════════════════════════════════════╝ -->
+<div id="mainDashboard" class="screen">
+  <nav class="main-nav">
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div class="main-search">
+      <input type="text" id="searchInput" placeholder="Search hospitals, restaurants, police…" oninput="filterCards()"/>
+      <button class="main-search-btn" onclick="filterCards()">Search</button>
+    </div>
+    <div class="main-nav-right">
+      <button class="btn-loc" onclick="openGoogleMaps()">📍 <span>My Location</span></button>
+      <button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button>
+      <div class="avatar" title="User">U</div>
+    </div>
+  </nav>
+  <div class="main-hero">
+    <div>
+      <h2>👋 Welcome to HelpRadar</h2>
+      <p>Tap any service card to open its full dashboard</p>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-n">9</div><div class="h-stat-l">Categories</div></div>
+      <div class="h-stat"><div class="h-stat-n" id="regCountHero">0</div><div class="h-stat-l">Registered</div></div>
+      <div class="h-stat"><div class="h-stat-n">24/7</div><div class="h-stat-l">Available</div></div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="s-dot"></span>Showing Nearby Locations &bull; Updated Just Now</div>
+  <!-- 9 Cards — rendered by renderMainCards() in app.js -->
+  <div class="cards-grid" id="mainCardsGrid"></div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 5 · HOSPITAL DASHBOARD     ║
+     ╚══════════════════════════════════════╝ -->
+<div id="hospitalDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full hospital-hero">
+    <div>
+      <h1>🏥 Hospital Dashboard</h1>
+      <p>Find verified hospitals nearby — emergency services 24/7</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge hero-badge-green">✅ Verified</span>
+        <span class="hero-badge">🚨 Emergency: Call 108</span>
+        <span class="hero-badge">24/7 Available</span>
+      </div>
+    </div>
+    <button class="act-emergency" onclick="callEmergency('108','Hospital Emergency')">🚨 CALL 108</button>
+  </div>
+  <div class="cat-content">
+    <!-- Info grid -->
+    <div class="sec-card">
+      <div class="sec-title">📊 Quick Info</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">2.5 km Away</div></div>
+        <div class="info-card"><div class="info-card-label">Status</div><div class="info-card-value" style="color:#16a34a">Open 24/7</div></div>
+        <div class="info-card"><div class="info-card-label">Rating</div><div class="info-card-value"><span class="stars">★★★★☆</span> 4.2</div></div>
+        <div class="info-card"><div class="info-card-label">Beds Available</div><div class="info-card-value">42 Beds</div></div>
+        <div class="info-card"><div class="info-card-label">Waiting Time</div><div class="info-card-value">~15 mins</div></div>
+        <div class="info-card"><div class="info-card-label">Consultation Fee</div><div class="info-card-value">₹200–₹500</div></div>
+      </div>
+    </div>
+    <!-- Facilities -->
+    <div class="sec-card">
+      <div class="sec-title">🏥 Facilities Available</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">🏥 ICU</span><span class="feat-tag">🚑 Ambulance</span>
+        <span class="feat-tag">💉 OPD</span><span class="feat-tag">🩺 Specialists</span>
+        <span class="feat-tag">🫁 Oxygen</span><span class="feat-tag">💊 Pharmacy</span>
+        <span class="feat-tag">🩻 X-Ray</span><span class="feat-tag">🧪 Lab Tests</span>
+        <span class="feat-tag">🏥 Emergency Ward</span><span class="feat-tag">🧑‍⚕️ Surgeons</span>
+      </div>
+    </div>
+    <!-- Registered hospitals -->
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Hospitals Nearby</div>
+      <p class="sec-sub">All verified hospitals registered on HelpRadar</p>
+      <div id="hospitalList"></div>
+      <div class="action-row">
+        <button class="act-btn act-primary" onclick="viewAllRegistered('hospital')">🏥 View All Registered Hospitals</button>
+      </div>
+    </div>
+    <!-- Actions -->
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('City Hospital')">📞 Call Hospital</button>
+      <button class="act-btn act-outline" onclick="getDirections('City Hospital')">📍 Get Directions</button>
+      <button class="act-btn act-teal" onclick="showToast('📅 Appointment booking coming soon!')">📅 Book Appointment</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 6 · POLICE DASHBOARD       ║
+     ╚══════════════════════════════════════╝ -->
+<div id="policeDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full police-hero">
+    <div>
+      <h1>🚔 Police Dashboard</h1>
+      <p>Nearest police stations — emergency support 24/7</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge hero-badge-green">✅ Verified</span>
+        <span class="hero-badge">🆘 Emergency: Call 100</span>
+        <span class="hero-badge">24/7 Service</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="act-emergency" onclick="callEmergency('100','Police')">🆘 CALL 100</button>
+      <button class="act-btn act-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="showToast('🚨 SOS Alert sent to nearest station!')">🚨 SOS Alert</button>
+    </div>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">📊 Quick Info</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">1.8 km Away</div></div>
+        <div class="info-card"><div class="info-card-label">Status</div><div class="info-card-value" style="color:#16a34a">24/7 Active</div></div>
+        <div class="info-card"><div class="info-card-label">Officers On Duty</div><div class="info-card-value">12 Officers</div></div>
+        <div class="info-card"><div class="info-card-label">Area Coverage</div><div class="info-card-value">5 km Radius</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">⚙️ Services Available</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">📋 FIR Registration</span><span class="feat-tag">👩 Women Help Desk</span>
+        <span class="feat-tag">🔍 Investigation</span><span class="feat-tag">🚔 Patrol</span>
+        <span class="feat-tag">🛡️ Security</span><span class="feat-tag">📄 Verification</span>
+        <span class="feat-tag">🚨 Emergency Response</span><span class="feat-tag">🆘 SOS Support</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Police Stations</div>
+      <div id="policeList"></div>
+      <div class="action-row">
+        <button class="act-btn act-primary" onclick="viewAllRegistered('police')">🚔 View All Stations</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('City Police Station')">📞 Call Station</button>
+      <button class="act-btn act-outline" onclick="getDirections('City Police Station')">📍 Get Directions</button>
+      <button class="act-btn" style="background:#dc2626;color:#fff" onclick="showToast('📋 FIR form opening soon!')">📋 Report Issue</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 7 · RESTAURANT DASHBOARD   ║
+     ╚══════════════════════════════════════╝ -->
+<div id="restaurantDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full restaurant-hero">
+    <div>
+      <h1>🍽️ Restaurant Dashboard</h1>
+      <p>Best restaurants nearby — dine in, takeaway or delivery</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge">🍽️ Dine In</span>
+        <span class="hero-badge">🛵 Delivery</span>
+        <span class="hero-badge">⭐ Top Rated</span>
+      </div>
+    </div>
+    <button class="act-btn" style="background:#fff;color:var(--orange);font-weight:700;padding:12px 20px;border:none;border-radius:12px;cursor:pointer;font-family:'Sora',sans-serif;font-size:14px" onclick="showToast('🛵 Order flow coming soon!')">🛵 Order Food Now</button>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">📊 Quick Info</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Nearest</div><div class="info-card-value">500 m Away</div></div>
+        <div class="info-card"><div class="info-card-label">Rating</div><div class="info-card-value"><span class="stars">★★★★★</span> 4.7</div></div>
+        <div class="info-card"><div class="info-card-label">Price Range</div><div class="info-card-value">₹150–₹800</div></div>
+        <div class="info-card"><div class="info-card-label">Delivery Time</div><div class="info-card-value">25–40 mins</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">🍴 Features</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">🥗 Veg Options</span><span class="feat-tag">🍖 Non-Veg</span>
+        <span class="feat-tag">🛵 Home Delivery</span><span class="feat-tag">🥡 Takeaway</span>
+        <span class="feat-tag">🎂 Events & Parties</span><span class="feat-tag">🅿️ Parking</span>
+        <span class="feat-tag">💳 UPI/Cards</span><span class="feat-tag">📋 View Menu</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Restaurants Nearby</div>
+      <div id="restaurantList"></div>
+      <div class="action-row">
+        <button class="act-btn act-primary" onclick="viewAllRegistered('restaurant')">🍽️ View All Restaurants</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('Tasty Bites Restaurant')">📞 Call Restaurant</button>
+      <button class="act-btn act-outline" onclick="getDirections('Tasty Bites')">📍 Directions</button>
+      <button class="act-btn" style="background:var(--orange);color:#fff" onclick="showToast('🛵 Order flow coming soon!')">🛵 Order Food</button>
+      <button class="act-btn act-outline" onclick="showToast('📋 Menu loading...')">📋 View Menu</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 8 · GROCERY DASHBOARD      ║
+     ╚══════════════════════════════════════╝ -->
+<div id="groceryDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full grocery-hero">
+    <div>
+      <h1>🛒 Grocery Dashboard</h1>
+      <p>Fresh groceries delivered to your door in 30 minutes</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge">🚚 30 Min Delivery</span>
+        <span class="hero-badge">💳 COD / UPI</span>
+        <span class="hero-badge">📦 Bulk Orders</span>
+      </div>
+    </div>
+    <button class="act-btn" style="background:#fff;color:var(--green);font-weight:700;padding:12px 20px;border:none;border-radius:12px;cursor:pointer;font-family:'Sora',sans-serif;font-size:14px" onclick="showToast('🛒 Order flow coming soon!')">🛒 Order Now</button>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">🛒 Product Categories</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">🥦 Fruits & Vegetables</span><span class="feat-tag">🥛 Dairy & Eggs</span>
+        <span class="feat-tag">🌾 Grocery & Staples</span><span class="feat-tag">🍪 Snacks</span>
+        <span class="feat-tag">🏠 Household Items</span><span class="feat-tag">🧴 Personal Care</span>
+        <span class="feat-tag">🧊 Frozen Foods</span><span class="feat-tag">🥤 Beverages</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">⚡ Features</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Delivery Time</div><div class="info-card-value">30 Minutes</div></div>
+        <div class="info-card"><div class="info-card-label">Min Order</div><div class="info-card-value">₹99</div></div>
+        <div class="info-card"><div class="info-card-label">Payment</div><div class="info-card-value">COD / UPI / Cards</div></div>
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">350 m Away</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Grocery Stores</div>
+      <div id="groceryList"></div>
+      <div class="action-row"><button class="act-btn act-primary" onclick="viewAllRegistered('grocery')">🛒 View All Stores</button></div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('Quick Mart')">📞 Call Store</button>
+      <button class="act-btn act-outline" onclick="getDirections('Quick Mart')">📍 Directions</button>
+      <button class="act-btn act-teal" onclick="showToast('🛒 Order flow coming soon!')">🛒 Order Groceries</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 9 · FUEL STATION DASHBOARD ║
+     ╚══════════════════════════════════════╝ -->
+<div id="fuelDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full fuel-hero">
+    <div>
+      <h1>⛽ Fuel Station Dashboard</h1>
+      <p>Nearest fuel stations — petrol, diesel, CNG available</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge">⛽ Open 24/7</span>
+        <span class="hero-badge">💧 Air & Water</span>
+        <span class="hero-badge">🛣️ Roadside Aid</span>
+      </div>
+    </div>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">⛽ Fuel Types & Prices</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Petrol</div><div class="info-card-value" style="color:#ea580c">₹96.72/L</div></div>
+        <div class="info-card"><div class="info-card-label">Diesel</div><div class="info-card-value" style="color:#16a34a">₹89.62/L</div></div>
+        <div class="info-card"><div class="info-card-label">CNG</div><div class="info-card-value" style="color:var(--blue)">₹76.59/Kg</div></div>
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">1.2 km Away</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">⚙️ Facilities</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">⛽ Petrol</span><span class="feat-tag">🛢️ Diesel</span>
+        <span class="feat-tag">💨 CNG</span><span class="feat-tag">💧 Air Pump</span>
+        <span class="feat-tag">🚿 Water</span><span class="feat-tag">🔧 Minor Repair</span>
+        <span class="feat-tag">☕ Convenience Store</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Fuel Stations</div>
+      <div id="fuelList"></div>
+      <div class="action-row"><button class="act-btn act-primary" onclick="viewAllRegistered('fuel')">⛽ View All Fuel Stations</button></div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('City Fuel Station')">📞 Call Station</button>
+      <button class="act-btn act-outline" onclick="getDirections('City Fuel Station')">📍 Get Directions</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 10 · ATM / BANK DASHBOARD  ║
+     ╚══════════════════════════════════════╝ -->
+<div id="atmDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full atm-hero">
+    <div>
+      <h1>🏧 Bank / ATM Dashboard</h1>
+      <p>Nearest ATMs and bank branches — cash available</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge">💵 Cash Available</span>
+        <span class="hero-badge">🔒 Secure</span>
+        <span class="hero-badge">24/7 ATM</span>
+      </div>
+    </div>
+    <button class="act-btn act-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="showToast('🔒 Card block helpline: 1800-XXX-XXXX')">🔒 Block Card</button>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">💳 Services Available</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Cash Status</div><div class="info-card-value" style="color:#16a34a">✅ Available</div></div>
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">600 m Away</div></div>
+        <div class="info-card"><div class="info-card-label">Security</div><div class="info-card-value">24/7 Guard</div></div>
+        <div class="info-card"><div class="info-card-label">Cardless</div><div class="info-card-value">✅ Supported</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">⚡ Features</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">💵 Cash Withdrawal</span><span class="feat-tag">💳 Cash Deposit</span>
+        <span class="feat-tag">📊 Balance Check</span><span class="feat-tag">🔄 Transfer</span>
+        <span class="feat-tag">📱 Cardless Withdrawal</span><span class="feat-tag">🔒 Locker</span>
+        <span class="feat-tag">📑 Mini Statement</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered ATMs / Banks Nearby</div>
+      <div id="atmList"></div>
+      <div class="action-row"><button class="act-btn act-primary" onclick="viewAllRegistered('atm')">🏧 View All ATMs</button></div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('HDFC Bank')">📞 Call Bank</button>
+      <button class="act-btn act-outline" onclick="getDirections('HDFC Bank ATM')">📍 Get Directions</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 11 · ONLINE SHOPPING       ║
+     ╚══════════════════════════════════════╝ -->
+<div id="shopDash" class="screen cat-dash">
+  <div class="top-bar" style="background:#fff">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon" style="background:linear-gradient(135deg,var(--purple),#5b21b6)">🎯</div>Help<span style="color:var(--purple)">Radar</span> <span style="font-size:13px;color:var(--txt-muted);font-weight:600">Shop</span></div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <button class="act-btn" style="background:var(--purple);color:#fff;padding:7px 14px;font-size:12px" onclick="showToast('🛒 Cart: '+cartCount+' items')">🛒 Cart (<span id="cartBadge">0</span>)</button>
+      <button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button>
+    </div>
+  </div>
+  <!-- Search bar -->
+  <div class="shop-search-bar">
+    <div class="shop-search">
+      <input type="text" id="shopSearch" placeholder="Search products…" oninput="filterProducts()"/>
+      <button class="shop-search-go" onclick="filterProducts()">Search</button>
+    </div>
+  </div>
+  <!-- Category filters -->
+  <div class="shop-categories-bar" id="shopCatBar"></div>
+  <!-- Products grid -->
+  <div class="products-grid" id="productsGrid"></div>
+  <!-- Cart bar -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-info">🛒 <span id="cartItemsText">0 items</span> in cart</div>
+    <button class="btn-cart-checkout" onclick="showToast('💳 Checkout coming soon!')">Checkout →</button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 12 · PHARMACY DASHBOARD    ║
+     ╚══════════════════════════════════════╝ -->
+<div id="pharmacyDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full pharmacy-hero">
+    <div>
+      <h1>💊 Pharmacy Dashboard</h1>
+      <p>Medicines, prescriptions & home delivery — 24/7 available</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge">💊 All Medicines</span>
+        <span class="hero-badge">🚚 Home Delivery</span>
+        <span class="hero-badge">24/7 Available</span>
+      </div>
+    </div>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">📊 Quick Info</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">750 m Away</div></div>
+        <div class="info-card"><div class="info-card-label">Status</div><div class="info-card-value" style="color:#16a34a">Open Now</div></div>
+        <div class="info-card"><div class="info-card-label">Delivery</div><div class="info-card-value">Yes — 45 mins</div></div>
+        <div class="info-card"><div class="info-card-label">Prescription</div><div class="info-card-value">Required for Rx</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">💊 Services</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">💊 All Medicines</span><span class="feat-tag">📋 Prescription Drugs</span>
+        <span class="feat-tag">🧪 Lab Tests</span><span class="feat-tag">🚚 Home Delivery</span>
+        <span class="feat-tag">🩺 Health Checkup</span><span class="feat-tag">💉 Vitamins</span>
+        <span class="feat-tag">🩹 First Aid</span><span class="feat-tag">🧴 Personal Care</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Pharmacies Nearby</div>
+      <div id="pharmacyList"></div>
+      <div class="action-row"><button class="act-btn act-primary" onclick="viewAllRegistered('pharmacy')">💊 View All Pharmacies</button></div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('Medicare Pharmacy')">📞 Call Pharmacy</button>
+      <button class="act-btn act-outline" onclick="getDirections('Medicare Pharmacy')">📍 Directions</button>
+      <button class="act-btn" style="background:var(--purple);color:#fff" onclick="showToast('💊 Medicine order coming soon!')">💊 Order Medicine</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 13 · FIRE BRIGADE DASHBOARD║
+     ╚══════════════════════════════════════╝ -->
+<div id="fireDash" class="screen cat-dash">
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBackToMain()">← Back</button>
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div style="margin-left:auto"><button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button></div>
+  </div>
+  <div class="cat-hero-full fire-hero">
+    <div>
+      <h1>🚒 Fire Brigade Dashboard</h1>
+      <p>Nearest fire stations — emergency rescue 24/7</p>
+      <div class="cat-hero-badges">
+        <span class="hero-badge hero-badge-green">✅ Verified</span>
+        <span class="hero-badge">🔥 Emergency: Call 101</span>
+        <span class="hero-badge">24/7 Rescue</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="act-emergency" onclick="callEmergency('101','Fire Brigade')">🔥 CALL 101</button>
+      <button class="act-btn act-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="showToast('🚨 SOS Alert sent to Fire Brigade!')">🚨 SOS Alert</button>
+    </div>
+  </div>
+  <div class="cat-content">
+    <div class="sec-card">
+      <div class="sec-title">📊 Quick Info</div>
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-label">Distance</div><div class="info-card-value">3.5 km Away</div></div>
+        <div class="info-card"><div class="info-card-label">Status</div><div class="info-card-value" style="color:#16a34a">Active 24/7</div></div>
+        <div class="info-card"><div class="info-card-label">Fire Trucks</div><div class="info-card-value">6 Trucks</div></div>
+        <div class="info-card"><div class="info-card-label">Response Time</div><div class="info-card-value">~8 minutes</div></div>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">🚒 Services</div>
+      <div class="feat-tags" style="margin-top:12px">
+        <span class="feat-tag">🔥 Fire Fighting</span><span class="feat-tag">🧯 Rescue Operations</span>
+        <span class="feat-tag">⚠️ Hazmat Response</span><span class="feat-tag">🏥 First Aid</span>
+        <span class="feat-tag">🏗️ Building Rescue</span><span class="feat-tag">🌊 Flood Response</span>
+        <span class="feat-tag">🐾 Animal Rescue</span>
+      </div>
+    </div>
+    <div class="sec-card">
+      <div class="sec-title">📋 Registered Fire Stations</div>
+      <div id="fireList"></div>
+      <div class="action-row"><button class="act-btn act-primary" onclick="viewAllRegistered('fire')">🚒 View All Fire Stations</button></div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-primary" onclick="callService('City Fire Station')">📞 Call Station</button>
+      <button class="act-btn act-outline" onclick="getDirections('City Fire Station')">📍 Get Directions</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  SCREEN 14 · OWNER DASHBOARD       ║
+     ╚══════════════════════════════════════╝ -->
+<div id="ownerDashboard" class="screen">
+  <nav class="owner-nav">
+    <div class="logo-mark"><div class="logo-icon">🎯</div>Help<span>Radar</span></div>
+    <div class="owner-portal-badge">🏢 OWNER PORTAL</div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <button class="btn-logout" onclick="showScreen('welcomeScreen')">🚪 Logout</button>
+      <div class="avatar" style="background:linear-gradient(135deg,var(--teal),#0a7a54)">O</div>
+    </div>
+  </nav>
+  <div class="owner-hero">
+    <div>
+      <h2>🏢 Owner Dashboard</h2>
+      <p>Manage your registered services and reach more customers</p>
+    </div>
+    <button class="btn-reg-new" onclick="showOwnerSub('typeSelect')">＋ Register New Service</button>
+  </div>
+  <div class="owner-content">
+    <!-- Sub A: My Services -->
+    <div class="sub-view active" id="ownerHome">
+      <div class="sec-title">My Registered Services</div>
+      <p class="sec-sub">All services you have registered on HelpRadar</p>
+      <div id="ownerRegList"></div>
+    </div>
+    <!-- Sub B: Select Type -->
+    <div class="sub-view" id="ownerTypeSelect">
+      <button class="btn-back" onclick="showOwnerSub('ownerHome')" style="margin-bottom:16px">← Back</button>
+      <div class="sec-title">Select Service Type</div>
+      <p class="sec-sub">Choose the type of service you want to register</p>
+      <div class="type-grid-9" id="typeGrid9"></div>
+    </div>
+    <!-- Sub C: Registration Form -->
+    <div class="sub-view" id="ownerForm">
+      <button class="btn-back" onclick="showOwnerSub('typeSelect')" style="margin-bottom:16px">← Back to Service Types</button>
+      <div class="reg-card">
+        <div class="reg-title" id="regFormTitle">Registration Form</div>
+        <p class="reg-subtitle" id="regFormSub">Fill in your service details</p>
+        <div class="reg-grid" id="regFormFields"></div>
+        <button class="btn-reg-submit" id="regSubmitBtn" onclick="submitOwnerForm()">Register Service</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="listModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">Registered Services</h2>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
